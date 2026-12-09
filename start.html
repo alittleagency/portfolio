@@ -25,10 +25,11 @@ h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;line-hei
 .q{margin-bottom:20px}
 .q>label,.q>.lab{display:block;font-weight:700;margin-bottom:6px}
 .q small{display:block;color:var(--soft);font-weight:400;margin:-2px 0 8px}
+.q small em{font-style:italic;font-size:1.08em}
 input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #8c3b20;border-radius:10px;background:#fff}
 textarea{min-height:150px;resize:vertical;line-height:1.5}
 textarea.short{min-height:96px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-block;border:1.5px solid #8c3b20;border-radius:99px;padding:7px 14px;font-size:15px;background:#fff;transition:background .12s}
@@ -71,14 +72,14 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="radio" name="know" value="Yes" id="knowY"><span>Yes, I have an idea</span></label>
 <label><input type="radio" name="know" value="Not sure" id="knowN"><span>Not sure yet</span></label>
 </div></div>
-<div class="q" id="ideaBox" hidden><label for="idea">Tell me what you have in mind.</label><small>A few sentences is perfect. Example: "A simple booking page for my salon that sends reminders." You can send it now, or keep going so I understand the bigger picture.</small><textarea id="idea" name="What they want"></textarea>
+<div class="q" id="ideaBox" hidden><label for="idea">Tell me what you have in mind.</label><small>A few sentences is perfect. <em>A simple booking page for my salon that sends reminders.</em> You can send it now, or keep going so I understand the bigger picture.</small><textarea id="idea" name="What they want"></textarea>
 <button type="button" class="ghost" id="sendNow" style="margin-top:10px">Skip ahead and send</button></div>
 <div class="q"><span class="lab">Is this for work, home, or both?</span><div class="chips" data-name="For" data-one>
 <label><input type="radio" name="for" value="Work"><span>Work</span></label>
 <label><input type="radio" name="for" value="Home and family"><span>Home and family</span></label>
 <label><input type="radio" name="for" value="Both"><span>Both</span></label>
 </div></div>
-<div class="q"><label for="org">Tell me a little about your world.</label><small>One sentence is plenty. Examples: "A 6-person nonprofit that runs after-school programs." or "Stay-at-home mom of three, running the whole house."</small><textarea class="short" id="org" name="About them"></textarea></div>
+<div class="q"><label for="org">Tell me a little about your world.</label><small>One sentence is plenty. <em>A 6-person nonprofit that runs after-school programs.</em> or <em>Stay-at-home mom of three, running the whole house.</em></small><textarea class="short" id="org" name="About them"></textarea></div>
 <p class="err" id="e0">Please add your name and a valid email so I can reply.</p>
 </section>
 
@@ -103,14 +104,14 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="checkbox" value="We need a website or app"><span>We need a website or app</span></label>
 <label><input type="checkbox" value="Curious what AI could do for us"><span>Curious what AI could do for us</span></label>
 </div></div>
-<div class="q"><label for="other">Anything else that bugs you?</label><small>Example: "I never know which version of the budget is the latest."</small><textarea class="short" id="other" name="Other pain points"></textarea></div>
+<div class="q"><label for="other">Anything else that bugs you?</label><small><em>I never know which version of the budget is the latest.</em></small><textarea class="short" id="other" name="Other pain points"></textarea></div>
 </section>
 
 <section class="step" data-t="A normal week">
 <h2>Walk me through a normal week.</h2><p class="hint">This is the most helpful part. Messy answers are perfect.</p>
-<div class="q"><label for="week">What eats the most time?</label><small>Examples: "Every Friday I copy numbers from 3 spreadsheets into a report." or "Sunday nights I rebuild the family calendar from texts and school emails."</small><textarea id="week" name="Biggest time sink"></textarea></div>
-<div class="q"><label for="wand">If one thing just handled itself, what would it be?</label><small>Examples: "Invoices go out on their own." or "Everyone sees the family calendar without me texting it."</small><textarea id="wand" name="Magic wand"></textarea></div>
-<div class="q"><label for="tried">Have you tried fixing this before? What happened?</label><small>Example: "We bought Monday.com, but nobody kept it updated." "No" is a fine answer.</small><textarea id="tried" name="Tried before"></textarea></div>
+<div class="q"><label for="week">What eats the most time?</label><small><em>Every Friday I copy numbers from 3 spreadsheets into a report.</em> or <em>Sunday nights I rebuild the family calendar from texts and school emails.</em></small><textarea id="week" name="Biggest time sink"></textarea></div>
+<div class="q"><label for="wand">If one thing just handled itself, what would it be?</label><small><em>Invoices go out on their own.</em> or <em>Everyone sees the family calendar without me texting it.</em></small><textarea id="wand" name="Magic wand"></textarea></div>
+<div class="q"><label for="tried">Have you tried fixing this before? What happened?</label><small><em>We bought Monday.com, but nobody kept it updated.</em> "No" is a fine answer.</small><textarea id="tried" name="Tried before"></textarea></div>
 </section>
 
 <section class="step" data-t="Tools and people">
@@ -130,7 +131,7 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="checkbox" value="Paper or whiteboards"><span>Paper or whiteboards</span></label>
 <label><input type="checkbox" value="ChatGPT or other AI"><span>ChatGPT or other AI</span></label>
 </div></div>
-<div class="q"><label for="tools">Any others?</label><small>Example: "Canva, Square, and our church's Planning Center."</small><textarea class="short" id="tools" name="Other tools"></textarea></div>
+<div class="q"><label for="tools">Any others?</label><small><em>Canva, Square, and our church's Planning Center.</em></small><textarea class="short" id="tools" name="Other tools"></textarea></div>
 <div class="q"><span class="lab">How many people would use the fix?</span><small>At home, count your family.</small><div class="chips" data-name="Team size" data-one>
 <label><input type="radio" name="ts" value="Just me"><span>Just me</span></label>
 <label><input type="radio" name="ts" value="My family"><span>My family</span></label>
@@ -143,7 +144,7 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 
 <section class="step" data-t="Getting started">
 <h2>Last bit: what would make this a win?</h2><p class="hint">No wrong answers. "Not sure" is fine.</p>
-<div class="q"><label for="win">Three months from now, what would be different if this worked?</label><small>Examples: "I'd stop working Sunday nights." or "Our board report takes 1 hour, not 2 days."</small><textarea id="win" name="What a win looks like"></textarea></div>
+<div class="q"><label for="win">Three months from now, what would be different if this worked?</label><small><em>I'd stop working Sunday nights.</em> or <em>Our board report takes 1 hour, not 2 days.</em></small><textarea id="win" name="What a win looks like"></textarea></div>
 <div class="q"><span class="lab">How soon?</span><div class="chips" data-name="Timeline" data-one>
 <label><input type="radio" name="tl" value="As soon as possible"><span>As soon as possible</span></label>
 <label><input type="radio" name="tl" value="In 1 to 3 months"><span>In 1 to 3 months</span></label>
