@@ -1,58 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sugar &amp; Sage Bakery</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"><style>
-:root{--rust:#8C3B20;--rust2:#6E2E19;--rust3:#A3472A;--blush:#F6E7DE;--cream:#FBF7F2;--paper:#fff;--ink:#2B1D17;--muted:#6F625A;--line:#EADFD6;--ok:#2F7A4F;--warn:#B5651D}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 0 6px}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.01em}.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
-nav.tabs button{font:inherit;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
-nav.tabs button[aria-pressed=true]{background:var(--rust);color:#fff;border-color:var(--rust)}
-.story{background:var(--blush);border-radius:12px;padding:10px 14px;margin:10px 0 16px;font-size:14px}
-.story b{color:var(--rust2)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.tile b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15}
-.tile span{font-size:13px;color:var(--muted)}
-.tile.alert b{color:var(--rust3)}
-@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
-@media(max-width:860px){.cols{grid-template-columns:1fr}}
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-.box h2{font-size:16px;margin:0 0 8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #F3ECE6}
-.row:first-of-type{border-top:0}
-.row p{margin:0;font-weight:600}.row small{grid-column:1/-1;color:var(--muted);font-size:13px}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;background:var(--blush);color:var(--rust2);vertical-align:1px}
-.tag.ok{background:#E3F1E8;color:var(--ok)}.tag.warn{background:#FBEBDD;color:var(--warn)}
-.act{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;background:var(--rust);color:#fff;white-space:nowrap}
-.act:hover{background:var(--rust2)}.act[disabled]{background:transparent;color:var(--ok);cursor:default;padding-right:0}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-top:1px solid #F3ECE6}th{font-size:12px;color:var(--muted);border-top:0}
-.tbl{overflow-x:auto}
-.feed{list-style:none;margin:0;padding:0;font-size:14px}.feed li{padding:8px 0;border-top:1px solid #F3ECE6}.feed li:first-child{border-top:0}.feed time{color:var(--muted);font-size:12px;margin-right:6px}
-.note{font-size:13px;color:var(--muted);margin:16px 2px 40px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
-.toast.on{opacity:1}
-:focus-visible{outline:3px solid var(--rust3);outline-offset:2px}
-[hidden]{display:none!important}
-</style></head><body>
-<div class="wrap"><header><div class="logo">Sugar &amp; Sage Bakery<small>Orders, pickups, and payments in one place</small></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
-<div class="story"><b>Before:</b> Dana copied orders from Instagram, texts, and email into a spreadsheet every night. <b>After:</b> every order lands here on its own, and invoices and reminders go out automatically.</div><main id="main"></main>
-<p class="note">A demo with made-up names and numbers. Built by Brittany May, A Little Agency.</p></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-const D={"tabs": [["home", "Today"], ["orders", "Orders"], ["money", "Who owes"]], "tiles": [["$448", "paid today", "$516", ["t2"]], ["41", "orders this week", "42", ["t3"]], ["3", "messages to answer", "1", ["t1", "t4"], true], ["$186", "waiting on payment", "$118", ["t2"], true]], "tasks": [{"id": "t1", "t": "Mia asked about a gluten-free cake", "tag": "Instagram", "s": "A reply is drafted for you. Read it, then send.", "a": "Send reply", "after": "Reply sent with the gluten-free menu and a link to order.", "toast": "Reply sent to Mia on Instagram", "log": "Instagram \u00b7 Reply sent to Mia"}, {"id": "t2", "t": "Grace Church owes $68, 9 days late", "tag": "Square", "tc": "warn", "s": "A friendly reminder with a pay link is ready.", "a": "Send reminder", "after": "Reminder sent. Grace Church paid $68 by card.", "toast": "Reminder sent. Grace Church just paid $68.", "log": "Square \u00b7 Grace Church paid $68"}, {"id": "t3", "t": "Peachtree Law usually reorders Friday", "tag": "Email", "s": "Same as last week: 2 dozen croissants.", "a": "Confirm order", "after": "Order confirmed and added to Friday's bake list.", "toast": "Order added to Friday's bake list", "log": "Gmail \u00b7 Peachtree Law order confirmed"}, {"id": "t4", "t": "Tasha moved her pickup to 4:00", "tag": "Text", "s": "Updates the pickup list and texts her back.", "a": "Update pickup", "after": "Pickup moved to 4:00. Tasha got a text.", "toast": "Pickup moved and Tasha texted", "log": "Text \u00b7 Tasha's pickup moved to 4:00"}], "feed": [{"at": "9:02 AM", "t": "Square \u00b7 J. Rivera paid $36"}, {"at": "8:47 AM", "t": "Instagram \u00b7 New order: 12 cupcakes for Saturday"}, {"at": "8:15 AM", "t": "Website \u00b7 Wholesale order from Bean There Caf\u00e9"}], "views": {"home": {"kind": "home", "left": "Needs you"}, "orders": {"kind": "table", "title": "All orders, from every app, in one list", "cols": ["Customer", "Item", "Came in by", "Due", "Status"], "rows": [["Tasha", "Birthday cake", "Text", "Thu 4:00", "Ready"], ["J. Rivera", "Cupcakes x12", "Instagram", "Fri", "Baking"], ["Peachtree Law", "Croissants x24", "Email", "Fri 8:00", "Confirmed"], ["Grace Church", "Sourdough x3", "Website", "Sat", "Paid"], ["Bean There Caf\u00e9", "Scones x30", "Website", "Sat 7:00", "New"], ["Mia", "Gluten-free cake", "Instagram", "Sat", "Quote sent"]], "foot": "Orders flow in from Instagram, texts, email, and the website on their own. No more copying them into a spreadsheet at night."}, "money": {"kind": "table", "title": "Who owes you", "cols": ["Customer", "Amount", "Days late", "Reminder"], "rows": [["Grace Church", "$68", "9", "Ready to send"], ["Bean There Caf\u00e9", "$82", "2", "Goes out automatically Monday"], ["Lena P.", "$36", "0", "Paid by card on pickup"]], "foot": "Invoices go out when an order is confirmed, and reminders go out on their own."}}};let tab=D.tabs[0][0];const done=new Set();
-const $=s=>document.querySelector(s);const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
-function tiles(){return `<div class="tiles">${D.tiles.map((t,i)=>{let v=t[0];if(t[3]&&t[3].some(k=>done.has(k)))v=t[2];return `<div class="tile${t[4]&&v===t[0]?" alert":""}"><b>${E(v)}</b><span>${E(t[1])}</span></div>`}).join("")}</div>`}
-function rows(list){return list.map(r=>{const d=done.has(r.id);return `<div class="row"><p>${E(r.t)}${r.tag?`<span class="tag ${r.tc||""}">${E(r.tag)}</span>`:""}</p>${r.a?`<button class="act" data-id="${r.id}" ${d?"disabled":""}>${d?"Done ✓":E(r.a)}</button>`:"<span></span>"}<small>${E(d&&r.after?r.after:r.s)}</small></div>`}).join("")}
-function render(){document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));
- const v=D.views[tab];let h="";
- if(v.kind==="home"){h=tiles()+`<div class="cols"><div class="box"><h2>${E(v.left)}</h2>${rows(D.tasks)}</div><div class="box"><h2>Just happened</h2><ul class="feed">${D.feed.filter(f=>!f.when||done.has(f.when)).map(f=>`<li><time>${E(f.at)}</time>${E(f.t)}</li>`).join("")}</ul></div></div>`}
- else if(v.kind==="table"){h=`<div class="box"><h2>${E(v.title)}</h2><div class="tbl"><table><thead><tr>${v.cols.map(c=>`<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${v.foot?`<p class="note" style="margin:10px 0 0">${E(v.foot)}</p>`:""}</div>`}
- else if(v.kind==="list"){h=`<div class="box"><h2>${E(v.title)}</h2>${rows(v.rows)}</div>`}
- $("#main").innerHTML=h}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t){tab=b.dataset.t;render();return}
- if(b.dataset.id){const all=D.tasks.concat(...Object.values(D.views).filter(v=>v.rows&&v.kind==="list").map(v=>v.rows));const r=all.find(x=>x.id===b.dataset.id);done.add(b.dataset.id);D.feed.unshift({at:"just now",t:r.log||r.after||"Done"});toast(r.toast||"Done");render()}});
-$("#tabs").innerHTML=D.tabs.map(t=>`<button type="button" data-t="${t[0]}">${E(t[1])}</button>`).join("");render();
-</script></body></html>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;padding:20px 0 12px}
+.top h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}.top p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.story{font-size:14px;border-radius:12px;padding:10px 14px;margin:0 0 16px;background:var(--soft)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font-weight:700;font-size:13px;border:0;border-radius:999px;padding:7px 14px;background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.note{font-size:13px;color:var(--muted);margin:18px 2px 40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d1a19;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:9}.toast.on{opacity:1}
+
+:root{--bg:#FFF8EC;--soft:#FCEBC9;--ink:#3A2A1E;--muted:#7A6654;--accent:#4F6B3F;--line:#EEDDC3;--card:#fff}
+.bake{background:var(--ink);color:#FFF1D6;border-radius:16px;padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+.bake h2{margin:0;font-size:15px;color:#E9C98A;font-weight:800;width:100%}
+.bake span{font-size:15px}.bake b{font-size:22px;margin-right:4px;font-variant-numeric:tabular-nums;transition:color .4s}.bake b.up{color:#E9C98A}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:#F8EBD3;border-radius:16px;padding:10px;min-height:200px}
+.col h3{margin:2px 4px 10px;font-size:14px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;background:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.card p{margin:0;font-weight:700}.card small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.src{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;background:var(--soft);color:#8A5A1E;vertical-align:1px}
+.card .btn{font-size:12px;padding:6px 12px}
+</style></head><body><div class="wrap"><div class="top"><div><h1>Sugar &amp; Sage Bakery</h1><p>Order board</p></div><button class="btn ghost" id="newo">Simulate a new Instagram order</button></div>
+<div class="story"><b>Before:</b> orders came in by Instagram, text, and email and got copied into a spreadsheet every night. <b>After:</b> every order lands on this board, and the bake list adds itself up.</div>
+<div class="bake" id="bake"></div><div class="board" id="board"></div><p class="note">A demo with made-up names and numbers. Built by Brittany May, A Little Agency.</p></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>const $=s=>document.querySelector(s);const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
+
+const COLS=[["new","New"],["baking","Baking"],["ready","Ready for pickup"],["done","Picked up"]];
+const NEXT={new:["baking","Start baking"],baking:["ready","Mark ready"],ready:["done","Picked up"]};
+const MSG={baking:"Added to today's bake list",ready:"Customer texted: your order is ready",done:"Paid and closed. Receipt sent."};
+let O=[{id:1,who:"Bean There Café",src:"Website",items:{Scones:30},due:"Sat 7:00",s:"new"},
+{id:2,who:"Peachtree Law",src:"Email",items:{Croissants:24},due:"Fri 8:00",s:"baking"},
+{id:3,who:"J. Rivera",src:"Instagram",items:{Cupcakes:12},due:"Fri 2:00",s:"baking"},
+{id:4,who:"Tasha",src:"Text",items:{"Birthday cake":1},due:"Today 4:00",s:"ready"},
+{id:5,who:"Grace Church",src:"Website",items:{Sourdough:3},due:"Today 11:00",s:"done"}];
+const EXTRA=[{who:"Mia",src:"Instagram",items:{"Gluten-free cake":1},due:"Sat 1:00"},{who:"Lena P.",src:"Instagram",items:{Cupcakes:24},due:"Sun 10:00"},{who:"Dev K.",src:"Instagram",items:{Croissants:6},due:"Sat 9:00"}];
+let last=null;
+function render(){const tot={};O.filter(o=>o.s==="baking").forEach(o=>{for(const[k,v]of Object.entries(o.items))tot[k]=(tot[k]||0)+v});
+ $("#bake").innerHTML=`<h2>Today's bake list (adds itself up from the Baking column)</h2>`+(Object.keys(tot).length?Object.entries(tot).map(([k,v])=>`<span><b class="${last===k?"up":""}">${v}</b>${E(k)}</span>`).join(""):"<span>Nothing in the oven yet.</span>");
+ $("#board").innerHTML=COLS.map(([c,n])=>{const L=O.filter(o=>o.s===c);return `<section class="col" aria-label="${n}"><h3>${n}<i>${L.length}</i></h3>${L.map(o=>`<div class="card"><p>${E(o.who)}<span class="src">${E(o.src)}</span></p><small>${Object.entries(o.items).map(([k,v])=>v+" "+k).join(", ")} · ${E(o.due)}</small>${NEXT[c]?`<button class="btn" data-mv="${o.id}">${NEXT[c][1]}</button>`:""}</div>`).join("")}</section>`}).join("");last=null}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.mv){const o=O.find(x=>x.id==b.dataset.mv);o.s=NEXT[o.s][0];if(o.s==="baking")last=Object.keys(o.items)[0];toast(MSG[o.s]);render()}
+ if(b.id==="newo"){const x=EXTRA.shift();if(!x){toast("That's all the sample orders");return}O.unshift({...x,id:Date.now(),s:"new"});toast("New order from "+x.who+" landed on the board");render()}});
+render();</script></body></html>
