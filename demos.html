@@ -48,7 +48,11 @@ iframe{width:100%;height:100%;border:2px solid var(--ink);border-radius:14px;bac
 <main><div class="bar"><div><h1 id="t"></h1><p id="d"></p></div><div class="acts"><a class="btn g" id="full" target="_blank" rel="noopener">Full screen</a><a class="btn" href="start.html">Work with me</a></div></div>
 <div class="stage"><iframe id="f" title="Demo"></iframe></div></main></div>
 <script>
-const G=[["Dashboards",[
+const G=[["Pick a business",[
+ ["bakery","bakery.html","Sugar & Sage Bakery","Orders, pickups, and payments","Orders came in by Instagram, text, and email and got copied into a spreadsheet every night.","one list of every order, with invoices and reminders sent automatically."],
+ ["therapy","therapy-practice.html","Bright Path Pediatric Therapy","Authorizations, reports, and IEP dates","Authorizations, progress reports, and IEP dates were tracked by memory and spreadsheets.","one place that warns before anything runs out and drafts the paperwork."],
+ ["medspa","med-spa.html","Glow House Med Spa","Booking, memberships, and rebooking","Bookings, memberships, and consent forms lived in three apps.","one view of who to rebook, who owes, and what is missing before tomorrow."]]],
+ ["Dashboards",[
  ["nonprofit","nonprofit-impact.html","Nonprofit Impact Dashboard","Donors, sponsors, volunteers, events","Donor, volunteer, and event numbers lived in different spreadsheets.","one dashboard with who to thank, a sponsor pipeline, and a board report you can print."],
  ["impact","impact-dashboard.html","Client Impact Tracker","First meeting to funded","Client progress was tracked in notes and memory.","a tracker from first meeting to funded, with email drafts and an impact report that writes itself."]]],
  ["Apps",[
@@ -61,7 +65,7 @@ const G=[["Dashboards",[
  ["cleanup","follow-through.html","Sign-up Cleanup","Messy lists to follow-ups","Event sign-ups came in three messy lists and nobody got followed up with.","one clean list with a follow-up for every person and a report for leadership."],
  ["contract","contract-ready.html","Contract-Ready Check","What's missing to sell to government","Small businesses don't know what they need to win government work.","a checklist of what's missing and which contracts to go after now."]]]];
 /* Hidden for now (files kept): impact, ai, navigator, cleanup, contract. Add ids back to SHOW to bring one back. */
-const SHOW=["detailing","nonprofit","housing","time"];
+const SHOW=["bakery","therapy","medspa"];
 for(const g of G)g[1]=g[1].filter(d=>SHOW.includes(d[0]));
 for(let i=G.length-1;i>=0;i--)if(!G[i][1].length)G.splice(i,1);
 const all=G.flatMap(g=>g[1]);

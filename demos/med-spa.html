@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glow House Med Spa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"><style>
+:root{--rust:#8C3B20;--rust2:#6E2E19;--rust3:#A3472A;--blush:#F6E7DE;--cream:#FBF7F2;--paper:#fff;--ink:#2B1D17;--muted:#6F625A;--line:#EADFD6;--ok:#2F7A4F;--warn:#B5651D}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 0 6px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.01em}.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav.tabs button[aria-pressed=true]{background:var(--rust);color:#fff;border-color:var(--rust)}
+.story{background:var(--blush);border-radius:12px;padding:10px 14px;margin:10px 0 16px;font-size:14px}
+.story b{color:var(--rust2)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.alert b{color:var(--rust3)}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.box h2{font-size:16px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #F3ECE6}
+.row:first-of-type{border-top:0}
+.row p{margin:0;font-weight:600}.row small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;background:var(--blush);color:var(--rust2);vertical-align:1px}
+.tag.ok{background:#E3F1E8;color:var(--ok)}.tag.warn{background:#FBEBDD;color:var(--warn)}
+.act{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;background:var(--rust);color:#fff;white-space:nowrap}
+.act:hover{background:var(--rust2)}.act[disabled]{background:transparent;color:var(--ok);cursor:default;padding-right:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-top:1px solid #F3ECE6}th{font-size:12px;color:var(--muted);border-top:0}
+.tbl{overflow-x:auto}
+.feed{list-style:none;margin:0;padding:0;font-size:14px}.feed li{padding:8px 0;border-top:1px solid #F3ECE6}.feed li:first-child{border-top:0}.feed time{color:var(--muted);font-size:12px;margin-right:6px}
+.note{font-size:13px;color:var(--muted);margin:16px 2px 40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--rust3);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap"><header><div class="logo">Glow House Med Spa<small>Booking, memberships, and client care</small></div><nav class="tabs" id="tabs" aria-label="Sections"></nav></header>
+<div class="story"><b>Before:</b> bookings, memberships, and consent forms lived in three apps, and rebooking happened only when someone remembered. <b>After:</b> one view shows who to rebook, who owes, and what's missing before tomorrow.</div><main id="main"></main>
+<p class="note">A demo with made-up names and numbers. Built by Brittany May, A Little Agency.</p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const D={"tabs": [["home", "Today"], ["clients", "Clients"], ["members", "Memberships"], ["appts", "Appointments"]], "tiles": [["$3,240", "booked today", "$3,240", []], ["86", "active members", "86", []], ["2", "failed payments", "1", ["t1"], true], ["11", "clients due to rebook", "3", ["t2"], true]], "tasks": [{"id": "t1", "t": "Renee's membership payment failed", "tag": "Membership", "tc": "warn", "s": "Card expired. A text with a link to update it is ready.", "a": "Send update link", "after": "Link sent. Renee updated her card and the payment went through.", "toast": "Renee updated her card. $149 collected.", "log": "Payments \u00b7 Renee's $149 membership collected"}, {"id": "t2", "t": "8 Botox clients are at 12 weeks", "tag": "Rebook", "s": "Personal rebooking texts are ready, with your open times.", "a": "Send texts", "after": "Texts sent. 3 clients have already booked.", "toast": "Texts sent. 3 clients booked.", "log": "Booking \u00b7 3 Botox clients rebooked"}, {"id": "t3", "t": "Kara's consent form is missing for tomorrow", "tag": "Forms", "s": "She's booked for filler at 10:00. Send the form to sign on her phone.", "a": "Send form", "after": "Form sent. Kara signed it.", "toast": "Kara signed her consent form", "log": "Forms \u00b7 Kara signed consent for filler"}, {"id": "t4", "t": "5 happy clients from this week", "tag": "Reviews", "s": "Ask for a Google review, two days after their visit.", "a": "Ask for reviews", "after": "Review requests sent. 2 new 5-star reviews.", "toast": "2 new 5-star reviews", "log": "Google \u00b7 2 new 5-star reviews"}], "feed": [{"at": "10:05 AM", "t": "Booking \u00b7 Lauren booked a HydraFacial for Saturday"}, {"at": "9:30 AM", "t": "Memberships \u00b7 4 renewals paid"}, {"at": "8:55 AM", "t": "Reminders \u00b7 18 clients got tomorrow's appointment text"}], "views": {"home": {"kind": "home", "left": "Needs you"}, "clients": {"kind": "table", "title": "Clients", "cols": ["Client", "Last visit", "Treatment", "Member", "Next step"], "rows": [["Renee B.", "Nov 20", "Botox", "Glow Plus", "Card update"], ["Kara S.", "New", "Filler", "No", "Consent form"], ["Lauren P.", "Oct 30", "HydraFacial", "Glow", "Booked Sat"], ["Mia T.", "Sep 12", "Botox", "No", "Rebook due"], ["Dana K.", "Nov 2", "Peel", "Glow Plus", "Up to date"]]}, "members": {"kind": "table", "title": "Memberships", "cols": ["Plan", "Members", "Monthly", "Renewals this week"], "rows": [["Glow ($99)", "52", "$5,148", "9"], ["Glow Plus ($149)", "34", "$5,066", "6"]], "foot": "Renewals charge on their own, and failed cards trigger a friendly text instead of an awkward phone call."}, "appts": {"kind": "table", "title": "Tomorrow", "cols": ["Time", "Client", "Treatment", "Provider", "Forms"], "rows": [["9:00", "Dana K.", "Peel", "Alexis", "Signed"], ["10:00", "Kara S.", "Filler", "Dr. Moore", "Missing"], ["11:30", "Mia T.", "Botox", "Dr. Moore", "Signed"], ["1:00", "Lauren P.", "HydraFacial", "Alexis", "Signed"], ["3:00", "Renee B.", "Botox", "Dr. Moore", "Signed"]]}}};let tab=D.tabs[0][0];const done=new Set();
+const $=s=>document.querySelector(s);const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
+function tiles(){return `<div class="tiles">${D.tiles.map((t,i)=>{let v=t[0];if(t[3]&&t[3].some(k=>done.has(k)))v=t[2];return `<div class="tile${t[4]&&v===t[0]?" alert":""}"><b>${E(v)}</b><span>${E(t[1])}</span></div>`}).join("")}</div>`}
+function rows(list){return list.map(r=>{const d=done.has(r.id);return `<div class="row"><p>${E(r.t)}${r.tag?`<span class="tag ${r.tc||""}">${E(r.tag)}</span>`:""}</p>${r.a?`<button class="act" data-id="${r.id}" ${d?"disabled":""}>${d?"Done ✓":E(r.a)}</button>`:"<span></span>"}<small>${E(d&&r.after?r.after:r.s)}</small></div>`}).join("")}
+function render(){document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));
+ const v=D.views[tab];let h="";
+ if(v.kind==="home"){h=tiles()+`<div class="cols"><div class="box"><h2>${E(v.left)}</h2>${rows(D.tasks)}</div><div class="box"><h2>Just happened</h2><ul class="feed">${D.feed.filter(f=>!f.when||done.has(f.when)).map(f=>`<li><time>${E(f.at)}</time>${E(f.t)}</li>`).join("")}</ul></div></div>`}
+ else if(v.kind==="table"){h=`<div class="box"><h2>${E(v.title)}</h2><div class="tbl"><table><thead><tr>${v.cols.map(c=>`<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${v.foot?`<p class="note" style="margin:10px 0 0">${E(v.foot)}</p>`:""}</div>`}
+ else if(v.kind==="list"){h=`<div class="box"><h2>${E(v.title)}</h2>${rows(v.rows)}</div>`}
+ $("#main").innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t){tab=b.dataset.t;render();return}
+ if(b.dataset.id){const all=D.tasks.concat(...Object.values(D.views).filter(v=>v.rows&&v.kind==="list").map(v=>v.rows));const r=all.find(x=>x.id===b.dataset.id);done.add(b.dataset.id);D.feed.unshift({at:"just now",t:r.log||r.after||"Done"});toast(r.toast||"Done");render()}});
+$("#tabs").innerHTML=D.tabs.map(t=>`<button type="button" data-t="${t[0]}">${E(t[1])}</button>`).join("");render();
+</script></body></html>
