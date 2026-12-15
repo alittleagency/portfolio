@@ -58,8 +58,9 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 </style><style id="nobreak">p,li,dd,blockquote,figcaption,label,td{text-wrap:pretty}h1,h2,h3,h4,h5,.cta,button,a.btn{text-wrap:balance}</style><style id="rust-text">body{color:#1f1a17!important}h1,h2,h3,nav button,.bar p b,input,textarea,select{color:#1f1a17}</style><style id="sitenav-css">.sitenav{position:sticky;top:0;z-index:30;background:#FDF5EC;border-bottom:2px solid #8c3b20;font-family:Manrope,system-ui,sans-serif}.sn-in{max-width:1040px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:64px;box-sizing:border-box}.sn-logo{font:800 19px Manrope,system-ui,sans-serif;text-decoration:none;color:#1f1a17}.sn-logo span{color:#a3472a}.sn-links{display:flex;gap:22px;align-items:center;font-weight:600;font-size:14px}.sn-links a{text-decoration:none;color:#1f1a17;white-space:nowrap}.sn-links a[aria-current=page]{color:#8c3b20;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.sn-links .sn-btn{background:#8c3b20;color:#fff;border-radius:999px;padding:9px 16px}@media(max-width:900px){.sn-links a:not(.sn-btn):not(.sn-li){display:none}}.sitenav{display:block!important}.sitenav .sn-links a{font-size:14px!important;font-weight:600!important}.sitenav .sn-logo{font-size:19px!important;font-weight:800!important;color:#1f1a17!important}.sitenav .sn-links .sn-btn{color:#fff!important}</style></head><body>
 <nav class="sitenav"><div class="sn-in"><a class="sn-logo" href="index.html">Brittany May<span>.</span></a><div class="sn-links"><a href="index.html#build">What I build</a><a href="demos.html">Demos</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="BrittanyMay_Resume.pdf" target="_blank">Resume</a><a href="start.html" aria-current="page">Free 5-minute Snapshot</a><a class="sn-btn" href="mailto:brittanyhmay@gmail.com">Say hi</a><a class="sn-li" href="https://linkedin.com/in/brittany-h-may" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
 <main>
-<h1>Get a free Systems Snapshot.</h1>
-<p class="lede">Answer a few easy questions about your days, at work, at home, or both. You don't need the right words or any tech know‑how. Within 2 business days, I'll send you a free Systems Snapshot, a private web page and a PDF with your top 3 fixes, the tools I'd use, and one priced first project. No pressure, and no sales call unless you want one.</p>
+<h1>Get a free Snapshot.</h1>
+<p class="lede">Answer a few easy questions about how your business runs. You don't need the right words or any tech know‑how. Within 2 business days, I'll send you a free Snapshot, a private web page and a PDF with your top 3 fixes, the tools I'd connect, and one priced first project. No pressure, and no sales call unless you want one.</p>
+<p class="note" style="margin-bottom:10px"><b>January:</b> I'm doing 20 free Snapshots, and every January Snapshot is entered to win a free <span style="white-space:nowrap">Connect &amp; Simplify.</span> <a href="https://www.alittle.agency/messy/" style="color:#8c3b20">Contest rules</a></p>
 <p class="note">About 5 minutes. Only your name and email are required (marked <span class="req">*</span>). Skip anything you're not sure about.</p>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 <form id="f" novalidate>
@@ -74,12 +75,7 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 </div></div>
 <div class="q" id="ideaBox" hidden><label for="idea">Tell me what you have in mind.</label><small>A few sentences is perfect. <em>A simple booking page for my salon that sends reminders.</em> You can send it now, or keep going so I understand the bigger picture.</small><textarea id="idea" name="What they want"></textarea>
 <button type="button" class="ghost" id="sendNow" style="margin-top:10px">Skip ahead and send</button></div>
-<div class="q"><span class="lab">Is this for work, home, or both?</span><div class="chips" data-name="For" data-one>
-<label><input type="radio" name="for" value="Work"><span>Work</span></label>
-<label><input type="radio" name="for" value="Home and family"><span>Home and family</span></label>
-<label><input type="radio" name="for" value="Both"><span>Both</span></label>
-</div></div>
-<div class="q"><label for="org">Tell me a little about your world.</label><small>One sentence is plenty. <em>A 6-person nonprofit that runs after-school programs.</em> or <em>Stay-at-home mom of three, running the whole house.</em></small><textarea class="short" id="org" name="About them"></textarea></div>
+<div class="q"><label for="org">Tell me a little about your business.</label><small>One sentence is plenty. <em>A 6-person nonprofit that runs after-school programs.</em> or <em>A three-chair hair studio in Decatur.</em></small><textarea class="short" id="org" name="About them"></textarea></div>
 <p class="err" id="e0">Please add your name and a valid email so I can reply.</p>
 </section>
 
@@ -98,10 +94,7 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="checkbox" value="Onboarding new people is slow"><span>Onboarding new people is slow</span></label>
 <label><input type="checkbox" value="Following up with clients or customers"><span>Following up with clients or customers</span></label>
 <label><input type="checkbox" value="Our data is messy or out of date"><span>Our data is messy or out of date</span></label>
-<label><input type="checkbox" value="Family schedules, school, and appointments"><span>Family schedules, school, and appointments</span></label>
-<label><input type="checkbox" value="Meals, chores, or bills"><span>Meals, chores, or bills</span></label>
 <label><input type="checkbox" value="Everything lives in my head"><span>Everything lives in my head</span></label>
-<label><input type="checkbox" value="We need a website or app"><span>We need a website or app</span></label>
 <label><input type="checkbox" value="Curious what AI could do for us"><span>Curious what AI could do for us</span></label>
 </div></div>
 <div class="q"><label for="other">Anything else that bugs you?</label><small><em>I never know which version of the budget is the latest.</em></small><textarea class="short" id="other" name="Other pain points"></textarea></div>
@@ -109,8 +102,8 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 
 <section class="step" data-t="A normal week">
 <h2>Walk me through a normal week.</h2><p class="hint">This is the most helpful part. Messy answers are perfect.</p>
-<div class="q"><label for="week">What eats the most time?</label><small><em>Every Friday I copy numbers from 3 spreadsheets into a report.</em> or <em>Sunday nights I rebuild the family calendar from texts and school emails.</em></small><textarea id="week" name="Biggest time sink"></textarea></div>
-<div class="q"><label for="wand">If one thing just handled itself, what would it be?</label><small><em>Invoices go out on their own.</em> or <em>Everyone sees the family calendar without me texting it.</em></small><textarea id="wand" name="Magic wand"></textarea></div>
+<div class="q"><label for="week">What eats the most time?</label><small><em>Every Friday I copy numbers from 3 spreadsheets into a report.</em> or <em>Sunday nights I rebuild next week's schedule from texts and emails.</em></small><textarea id="week" name="Biggest time sink"></textarea></div>
+<div class="q"><label for="wand">If one thing just handled itself, what would it be?</label><small><em>Invoices go out on their own.</em> or <em>Everyone sees the schedule without me texting it.</em></small><textarea id="wand" name="Magic wand"></textarea></div>
 <div class="q"><label for="tried">Have you tried fixing this before? What happened?</label><small><em>We bought Monday.com, but nobody kept it updated.</em> "No" is a fine answer.</small><textarea id="tried" name="Tried before"></textarea></div>
 </section>
 
@@ -132,9 +125,8 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="checkbox" value="ChatGPT or other AI"><span>ChatGPT or other AI</span></label>
 </div></div>
 <div class="q"><label for="tools">Any others?</label><small><em>Canva, Square, and our church's Planning Center.</em></small><textarea class="short" id="tools" name="Other tools"></textarea></div>
-<div class="q"><span class="lab">How many people would use the fix?</span><small>At home, count your family.</small><div class="chips" data-name="Team size" data-one>
+<div class="q"><span class="lab">How many people would use the fix?</span><div class="chips" data-name="Team size" data-one>
 <label><input type="radio" name="ts" value="Just me"><span>Just me</span></label>
-<label><input type="radio" name="ts" value="My family"><span>My family</span></label>
 <label><input type="radio" name="ts" value="2 to 10"><span>2 to 10</span></label>
 <label><input type="radio" name="ts" value="11 to 50"><span>11 to 50</span></label>
 <label><input type="radio" name="ts" value="50+"><span>50+</span></label>
@@ -151,11 +143,9 @@ h1,h2,h3,h4{max-width:none!important;text-wrap:pretty!important}
 <label><input type="radio" name="tl" value="Just exploring"><span>Just exploring</span></label>
 </div></div>
 <div class="q"><span class="lab">Rough budget</span><small>This helps me suggest something that fits. It's not a commitment.</small><div class="chips" data-name="Budget" data-one>
-<label><input type="radio" name="bg" value="Under $250"><span>Under $250</span></label>
-<label><input type="radio" name="bg" value="$250 to $1,000"><span>$250 to $1,000</span></label>
-<label><input type="radio" name="bg" value="$1,000 to $5,000"><span>$1,000 to $5,000</span></label>
-<label><input type="radio" name="bg" value="$5,000 to $15,000"><span>$5,000 to $15,000</span></label>
-<label><input type="radio" name="bg" value="$15,000+"><span>$15,000+</span></label>
+<label><input type="radio" name="bg" value="Under $1,500"><span>Under $1,500</span></label>
+<label><input type="radio" name="bg" value="$1,500 to $5,000"><span>$1,500 to $5,000</span></label>
+<label><input type="radio" name="bg" value="$5,000+"><span>$5,000+</span></label>
 <label><input type="radio" name="bg" value="Not sure yet"><span>Not sure yet</span></label>
 </div></div>
 <div class="q"><label for="else">Anything else I should know?</label><small>Deadlines, worries, or links to things you use.</small><textarea id="else" name="Anything else"></textarea></div>
